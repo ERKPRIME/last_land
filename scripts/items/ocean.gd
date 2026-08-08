@@ -1,5 +1,4 @@
 extends Node3D
-class_name OceanChunkController
 
 @export var mesh_path: NodePath = NodePath("MeshInstance3D")
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cj4jscn73sln5"]
 
-[ext_resource type="Script" uid="uid://3wmumkl20pxx" path="res://scripts/items/ShieldItem.gd" id="1_r8y8c"]
+[ext_resource type="Script" path="res://scripts/items/shielditem.gd" id="1_r8y8c"]
 [ext_resource type="PackedScene" uid="uid://bvkp6eu1f2m8q" path="res://assets/kenney_pirate-kit/Models/FBX format/barrel.fbx" id="1_sa0mj"]
 [ext_resource type="ArrayMesh" uid="uid://bumk6yxghh2ud" path="res://assets/kenney_pirate-kit/Models/OBJ format/barrel.obj" id="2_w42cg"]
 

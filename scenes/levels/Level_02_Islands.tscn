@@ -2,26 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://bvgha1lanswh4" path="res://scenes/world/sun.tscn" id="1_auqoo"]
 [ext_resource type="PackedScene" uid="uid://nia4md8n4i8w" path="res://scenes/WorldStreamer.tscn" id="2_matnd"]
-[ext_resource type="Script" uid="uid://b1gjc6fmmoqr7" path="res://scripts/world/WorldStreamer.gd" id="3_qml27"]
+[ext_resource type="Script" path="res://scripts/world/WorldStreamer.gd" id="3_qml27"]
 [ext_resource type="PackedScene" uid="uid://dboft5co1hj25" path="res://scenes/OceanChunk.tscn" id="4_scgiy"]
-[ext_resource type="Script" uid="uid://rnke4uepn5iy" path="res://scripts/world/ObjectPool.gd" id="5_5n1p3"]
-[ext_resource type="Script" uid="uid://dbwt21521y2kc" path="res://scripts/CamaraFollow.gd" id="6_tpnpw"]
+[ext_resource type="Script" path="res://scripts/world/ObjectPool.gd" id="5_5n1p3"]
+[ext_resource type="Script" path="res://scripts/CamaraFollow.gd" id="6_tpnpw"]
 [ext_resource type="PackedScene" uid="uid://b268cmsgdc3k3" path="res://scenes/SkyController.tscn" id="7_e7fef"]
-[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/Hud.tscn" id="8_ltwyk"]
+[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/hud.tscn" id="8_ltwyk"]
 [ext_resource type="PackedScene" uid="uid://b4phya7nwfpsn" path="res://scenes/menus/PauseMenu.tscn" id="9_6i44e"]
 [ext_resource type="PackedScene" uid="uid://dn1431s5c737k" path="res://scenes/menus/VictoryMenu.tscn" id="10_y6lxl"]
-[ext_resource type="Script" uid="uid://bwftl5p0rn5jl" path="res://scripts/ui/VictoryMenu.gd" id="11_b5nxp"]
+[ext_resource type="Script" path="res://scripts/ui/VictoryMenu.gd" id="11_b5nxp"]
 [ext_resource type="PackedScene" uid="uid://oq2wavge43ub" path="res://scenes/menus/GameOverMenu.tscn" id="12_fhxxn"]
-[ext_resource type="Script" uid="uid://bns28sbaa268d" path="res://scripts/components/ObstacleSpawner.gd" id="13_duxmm"]
+[ext_resource type="Script" path="res://scripts/components/ObstacleSpawner.gd" id="13_duxmm"]
 [ext_resource type="PackedScene" uid="uid://crxdm30fv1wid" path="res://scenes/OvstacleLvl2/Obs_rock_sanda.tscn" id="15_aeh0n"]
 [ext_resource type="PackedScene" uid="uid://b4dixkt6yq0eh" path="res://scenes/OvstacleLvl2/Obs_rock_sandb.tscn" id="16_ad5lv"]
 [ext_resource type="PackedScene" uid="uid://bl0rti2p3qwct" path="res://scenes/OvstacleLvl2/path-sand-foliage.tscn" id="17_5i2r4"]
-[ext_resource type="Script" uid="uid://c2ajmrxxpy8yy" path="res://scripts/items/itemSpawner.gd" id="22_5xmdk"]
+[ext_resource type="Script" path="res://scripts/items/itemSpawner.gd" id="22_5xmdk"]
 [ext_resource type="PackedScene" uid="uid://4soe46wnwfld" path="res://scenes/items/turboitem.tscn" id="23_3uovh"]
 [ext_resource type="PackedScene" uid="uid://cj4jscn73sln5" path="res://scenes/items/shielditem.tscn" id="24_ujg4f"]
-[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/Boat.tscn" id="25_uaem4"]
-[ext_resource type="Script" uid="uid://de0rpq8t5n54h" path="res://scripts/player/BoatController.gd" id="26_dmm0l"]
-[ext_resource type="Script" uid="uid://l1w5tblrar67" path="res://scripts/core/LevelRunController.gd" id="27_jgroi"]
+[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/boat.tscn" id="25_uaem4"]
+[ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="26_dmm0l"]
+[ext_resource type="Script" path="res://scripts/core/LevelRunController.gd" id="27_jgroi"]
 
 [sub_resource type="Environment" id="Environment_n3uj3"]
 ambient_light_color = Color(0.9121094, 0.9121094, 0.9121094, 1)
@@ -95,6 +95,10 @@ player_path = NodePath("../../BoatPivot/player")
 world_streamer_path = NodePath("../../WorldStreamer")
 obstacles_root_path = NodePath("..")
 min_spawn_ahead = 40.0
+min_spacing = 19.0
+max_spacing = 26.0
+density = 0.97
+difficulty = 0.6
 obstacle_scenes = Array[PackedScene]([ExtResource("15_aeh0n"), ExtResource("16_ad5lv"), ExtResource("17_5i2r4")])
 
 [node name="WorldItem" type="Node3D" parent="." unique_id=829247783]
@@ -115,6 +119,7 @@ collision_mask = 7
 wall_min_slide_angle = 0.34906584
 script = ExtResource("26_dmm0l")
 base_speed = 5.0
+acceleration = 0.65
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=324379295]
 environment = SubResource("Environment_n3uj3")

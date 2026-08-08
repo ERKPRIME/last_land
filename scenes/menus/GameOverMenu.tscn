@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://oq2wavge43ub"]
 
-[ext_resource type="Script" uid="uid://ddk2cy0qqdanl" path="res://scripts/ui/GameOver.gd" id="1_6bcno"]
+[ext_resource type="Script" path="res://scripts/ui/GameOver.gd" id="1_6bcno"]
 [ext_resource type="Texture2D" uid="uid://bmjrccapmlj6i" path="res://assets/pergamino.webp" id="2_qae0b"]
 [ext_resource type="Texture2D" uid="uid://nh3sobmxin71" path="res://assets/BtnRetry.png" id="3_vuicl"]
 [ext_resource type="Texture2D" uid="uid://cbkerx5oncf07" path="res://assets/BtnMenu.png" id="4_4noiy"]
