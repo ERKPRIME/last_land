@@ -2,9 +2,13 @@ extends Node
 class_name LevelRunController
 
 var finished: bool = false
+var countdown_active: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var current_scene := get_tree().current_scene
+	if current_scene != null:
+		LevelFlowManager.sync_with_scene(current_scene.scene_file_path)
 
 	# Arranque limpio SIEMPRE (importante al correr escena suelta/restart)
 	get_tree().paused = false
@@ -22,7 +26,29 @@ func _ready() -> void:
 	if EventBus and EventBus.has_signal("game_started"):
 		if not EventBus.game_started.is_connected(_on_game_started):
 			EventBus.game_started.connect(_on_game_started)
-		EventBus.game_started.emit()
+
+	call_deferred("_start_countdown")
+
+func _start_countdown() -> void:
+	if not is_inside_tree():
+		return
+	countdown_active = true
+	get_tree().paused = true
+	var current_scene := get_tree().current_scene
+	if current_scene == null:
+		countdown_active = false
+		get_tree().paused = false
+		return
+	var hud := current_scene.find_child("HUD", true, false)
+	if hud and hud.has_method("run_countdown"):
+		await hud.call("run_countdown")
+	if not is_inside_tree():
+		return
+	countdown_active = false
+	if GameStateManager.current_state != GameStateManager.GameState.STORY:
+		return
+	get_tree().paused = false
+	EventBus.game_started.emit()
 
 func _exit_tree() -> void:
 	if EventBus and EventBus.has_signal("game_started"):
@@ -35,6 +61,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _toggle_pause_with_menu() -> void:
+	if countdown_active:
+		return
 	var st := GameStateManager.current_state
 
 	if st == GameStateManager.GameState.MENU \
@@ -78,6 +106,7 @@ func _process(_delta: float) -> void:
 
 	if ScoreManager.get_distance() >= LevelFlowManager.get_current_goal():
 		finished = true
+		EventBus.game_won.emit()
 		GameStateManager.change_state(GameStateManager.GameState.VICTORY)
 
 		var scene := get_tree().current_scene

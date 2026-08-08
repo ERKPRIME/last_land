@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b268cmsgdc3k3"]
 
-[ext_resource type="Script" uid="uid://bseuwp1o1prbb" path="res://scripts/world/SkyController.gd" id="1_4mcpw"]
+[ext_resource type="Script" path="res://scripts/world/SkyController.gd" id="1_4mcpw"]
 
 [node name="SkyController" type="Node3D" unique_id=1155094318]
 script = ExtResource("1_4mcpw")

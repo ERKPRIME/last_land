@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpyuk6f02yx2w"]
 
-[ext_resource type="Script" uid="uid://b45a346jjfgje" path="res://scripts/player/Hurtbox3d.gd" id="1_d7ldf"]
+[ext_resource type="Script" path="res://scripts/player/Hurtbox3d.gd" id="1_d7ldf"]
 [ext_resource type="PackedScene" uid="uid://bemkhqnr3n6ac" path="res://assets/city/Models with Materials/FBX/4Story_Center_Mat.fbx" id="2_rci0u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l6jl8"]

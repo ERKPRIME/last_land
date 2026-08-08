@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://dtp6ir1f01hmw"]
 
-[ext_resource type="Script" uid="uid://l1w5tblrar67" path="res://scripts/core/LevelRunController.gd" id="1_7ofhs"]
+[ext_resource type="Script" path="res://scripts/core/LevelRunController.gd" id="1_7ofhs"]
 [ext_resource type="PackedScene" uid="uid://nia4md8n4i8w" path="res://scenes/WorldStreamer.tscn" id="1_35abw"]
 [ext_resource type="PackedScene" uid="uid://bvgha1lanswh4" path="res://scenes/world/sun.tscn" id="2_3tinv"]
-[ext_resource type="Script" uid="uid://b1gjc6fmmoqr7" path="res://scripts/world/WorldStreamer.gd" id="2_chnp5"]
+[ext_resource type="Script" path="res://scripts/world/WorldStreamer.gd" id="2_chnp5"]
 [ext_resource type="PackedScene" uid="uid://dboft5co1hj25" path="res://scenes/OceanChunk.tscn" id="3_xm557"]
-[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/Boat.tscn" id="4_7ofhs"]
-[ext_resource type="Script" uid="uid://dbwt21521y2kc" path="res://scripts/CamaraFollow.gd" id="5_2p1kr"]
-[ext_resource type="Script" uid="uid://rnke4uepn5iy" path="res://scripts/world/ObjectPool.gd" id="5_lqv57"]
-[ext_resource type="Script" uid="uid://bns28sbaa268d" path="res://scripts/components/ObstacleSpawner.gd" id="6_0ng77"]
-[ext_resource type="Script" uid="uid://de0rpq8t5n54h" path="res://scripts/player/BoatController.gd" id="6_g7hu5"]
-[ext_resource type="Script" uid="uid://c2ajmrxxpy8yy" path="res://scripts/items/itemSpawner.gd" id="7_eus8e"]
+[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/boat.tscn" id="4_7ofhs"]
+[ext_resource type="Script" path="res://scripts/CamaraFollow.gd" id="5_2p1kr"]
+[ext_resource type="Script" path="res://scripts/world/ObjectPool.gd" id="5_lqv57"]
+[ext_resource type="Script" path="res://scripts/components/ObstacleSpawner.gd" id="6_0ng77"]
+[ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="6_g7hu5"]
+[ext_resource type="Script" path="res://scripts/items/itemSpawner.gd" id="7_eus8e"]
 [ext_resource type="PackedScene" uid="uid://bqtn0f8qrjt1f" path="res://scenes/ObstacleLvl1/obs_3_story_small.tscn" id="8_83tmf"]
 [ext_resource type="PackedScene" uid="uid://b268cmsgdc3k3" path="res://scenes/SkyController.tscn" id="8_chnp5"]
 [ext_resource type="PackedScene" uid="uid://c6e4kr4ihm54r" path="res://scenes/ObstacleLvl1/obs_4_story.tscn" id="9_g7hu5"]
-[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/Hud.tscn" id="9_xm557"]
+[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/hud.tscn" id="9_xm557"]
 [ext_resource type="PackedScene" uid="uid://bpyuk6f02yx2w" path="res://scenes/ObstacleLvl1/obs_4_story_center.tscn" id="10_lqv57"]
 [ext_resource type="PackedScene" uid="uid://0phvl3bja52j" path="res://scenes/ObstacleLvl1/obs_6_story_stack.tscn" id="11_3p356"]
-[ext_resource type="Script" uid="uid://bwftl5p0rn5jl" path="res://scripts/ui/VictoryMenu.gd" id="12_3tinv"]
+[ext_resource type="Script" path="res://scripts/ui/VictoryMenu.gd" id="12_3tinv"]
 [ext_resource type="PackedScene" uid="uid://b4r47bb26d4ug" path="res://scenes/ObstacleLvl1/obs_city_2story_slim.tscn" id="12_txrj4"]
 [ext_resource type="PackedScene" uid="uid://oq2wavge43ub" path="res://scenes/menus/GameOverMenu.tscn" id="12_vxfj2"]
 [ext_resource type="PackedScene" uid="uid://b4phya7nwfpsn" path="res://scenes/menus/PauseMenu.tscn" id="13_tms4f"]
@@ -97,6 +97,9 @@ player_path = NodePath("../../BoatPivot/player")
 world_streamer_path = NodePath("../../WorldStreamer")
 obstacles_root_path = NodePath("..")
 min_spawn_ahead = 40.0
+min_spacing = 22.0
+max_spacing = 30.0
+difficulty = 0.2
 obstacle_scenes = Array[PackedScene]([ExtResource("8_83tmf"), ExtResource("9_g7hu5"), ExtResource("10_lqv57"), ExtResource("11_3p356"), ExtResource("12_txrj4"), ExtResource("13_vxfj2"), ExtResource("14_3tinv")])
 
 [node name="WorldItem" type="Node3D" parent="." unique_id=1017462198]

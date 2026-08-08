@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dq5y1v2r8cupm"]
 
-[ext_resource type="Script" uid="uid://4to1ea743beq" path="res://scripts/ui/GamePlay.gd" id="1_jfxgp"]
-[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/Hud.tscn" id="2_a8mty"]
+[ext_resource type="Script" path="res://scripts/ui/gameplay.gd" id="1_jfxgp"]
+[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/hud.tscn" id="2_a8mty"]
 [ext_resource type="PackedScene" uid="uid://oq2wavge43ub" path="res://scenes/menus/GameOverMenu.tscn" id="3_5sdaa"]
 [ext_resource type="PackedScene" uid="uid://b4phya7nwfpsn" path="res://scenes/menus/PauseMenu.tscn" id="3_jfxgp"]
 [ext_resource type="PackedScene" uid="uid://sw8vfxyslj71" path="res://scenes/debug/test_world.tscn" id="4_a8mty"]

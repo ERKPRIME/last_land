@@ -17,6 +17,7 @@ func change_state(new_state: GameState) -> void:
 		return
 
 	current_state = new_state
+	EventBus.game_state_changed.emit(current_state)
 	var should_pause := (
 		current_state == GameState.PAUSED
 		or current_state == GameState.GAME_OVER
