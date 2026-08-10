@@ -22,9 +22,6 @@ subdivide_depth = 50
 
 [node name="OceanChunk" type="Node3D" unique_id=722872768]
 script = ExtResource("1_5kpsj")
-amount = 0.75
-beer_factor = 8.6
-alpha = 0.9
 metallic = 0.15
 specular = 0.5
 roughness = 0.21

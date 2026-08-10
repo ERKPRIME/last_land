@@ -1,3 +1,120 @@
 [gd_scene format=3 uid="uid://ceofubwndkio6"]
 
+[ext_resource type="PackedScene" uid="uid://bvgha1lanswh4" path="res://scenes/world/sun.tscn" id="1_aie81"]
+[ext_resource type="PackedScene" uid="uid://nia4md8n4i8w" path="res://scenes/WorldStreamer.tscn" id="2_dukye"]
+[ext_resource type="Script" uid="uid://b1gjc6fmmoqr7" path="res://scripts/world/WorldStreamer.gd" id="3_j1d1r"]
+[ext_resource type="PackedScene" uid="uid://dboft5co1hj25" path="res://scenes/OceanChunk.tscn" id="4_gon7c"]
+[ext_resource type="Script" uid="uid://rnke4uepn5iy" path="res://scripts/world/ObjectPool.gd" id="5_5yedr"]
+[ext_resource type="Script" uid="uid://dbwt21521y2kc" path="res://scripts/CamaraFollow.gd" id="6_jn3f0"]
+[ext_resource type="PackedScene" uid="uid://b268cmsgdc3k3" path="res://scenes/SkyController.tscn" id="7_3jhrv"]
+[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/Hud.tscn" id="8_5xht1"]
+[ext_resource type="PackedScene" uid="uid://b4phya7nwfpsn" path="res://scenes/menus/PauseMenu.tscn" id="9_30mrm"]
+[ext_resource type="PackedScene" uid="uid://dn1431s5c737k" path="res://scenes/menus/VictoryMenu.tscn" id="10_ql4xf"]
+[ext_resource type="Script" uid="uid://bwftl5p0rn5jl" path="res://scripts/ui/VictoryMenu.gd" id="11_sqqj7"]
+[ext_resource type="PackedScene" uid="uid://oq2wavge43ub" path="res://scenes/menus/GameOverMenu.tscn" id="12_jesa0"]
+[ext_resource type="Script" uid="uid://bns28sbaa268d" path="res://scripts/components/ObstacleSpawner.gd" id="13_xhkbb"]
+[ext_resource type="PackedScene" uid="uid://crxdm30fv1wid" path="res://scenes/OvstacleLvl2/Obs_rock_sanda.tscn" id="14_uiuwx"]
+[ext_resource type="PackedScene" uid="uid://b4dixkt6yq0eh" path="res://scenes/OvstacleLvl2/Obs_rock_sandb.tscn" id="15_da77o"]
+[ext_resource type="PackedScene" uid="uid://bl0rti2p3qwct" path="res://scenes/OvstacleLvl2/path-sand-foliage.tscn" id="16_gbfx3"]
+[ext_resource type="Script" uid="uid://c2ajmrxxpy8yy" path="res://scripts/items/itemSpawner.gd" id="17_uifu2"]
+[ext_resource type="PackedScene" uid="uid://cj4jscn73sln5" path="res://scenes/items/shielditem.tscn" id="18_aillv"]
+[ext_resource type="PackedScene" uid="uid://4soe46wnwfld" path="res://scenes/items/turboitem.tscn" id="19_vi518"]
+[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/Boat.tscn" id="20_1cqhm"]
+[ext_resource type="Script" uid="uid://de0rpq8t5n54h" path="res://scripts/player/BoatController.gd" id="21_5ykk7"]
+
+[sub_resource type="Environment" id="Environment_1duqk"]
+ambient_light_color = Color(0.9121094, 0.9121094, 0.9121094, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_bloom = 0.41
+
 [node name="Level03Snow" type="Node3D" unique_id=361750618]
+
+[node name="sun" parent="." unique_id=292810053 instance=ExtResource("1_aie81")]
+light_energy = 4.773
+light_indirect_energy = 6.398
+light_volumetric_fog_energy = 9.574
+
+[node name="WorldStreamer" parent="." unique_id=1317028444 instance=ExtResource("2_dukye")]
+script = ExtResource("3_j1d1r")
+chunk_scene = ExtResource("4_gon7c")
+chunks_ahead = 5
+player_path = NodePath("../BoatPivot/player")
+
+[node name="OceanPool" type="Node3D" parent="." unique_id=1096694041]
+script = ExtResource("5_5yedr")
+scene = ExtResource("4_gon7c")
+
+[node name="Camara" type="Camera3D" parent="." unique_id=1948951763 node_paths=PackedStringArray("target")]
+script = ExtResource("6_jn3f0")
+target = NodePath("../BoatPivot/player")
+offset = Vector3(0, 10, -30)
+
+[node name="SkyController" parent="." unique_id=1155094318 instance=ExtResource("7_3jhrv")]
+preset = 2
+environment_path = NodePath("../WorldEnvironment")
+sun_path = NodePath("../sun")
+fog_density_mid = 0.0081
+fog_density_heavy = 0.0176
+
+[node name="HUD" parent="." unique_id=715042081 instance=ExtResource("8_5xht1")]
+
+[node name="UIRoot" type="Control" parent="." unique_id=1927672339]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PauseMenu" parent="UIRoot" unique_id=1378695441 instance=ExtResource("9_30mrm")]
+layout_mode = 1
+
+[node name="VictoryMenu" parent="UIRoot" unique_id=1386192304 instance=ExtResource("10_ql4xf")]
+layout_mode = 1
+script = ExtResource("11_sqqj7")
+
+[node name="GameOver" parent="UIRoot" unique_id=1969348789 instance=ExtResource("12_jesa0")]
+layout_mode = 1
+
+[node name="WorldObs" type="Node3D" parent="." unique_id=1854869354]
+
+[node name="ObstacleSpawner" type="Node3D" parent="WorldObs" unique_id=384670779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("13_xhkbb")
+player_path = NodePath("../../BoatPivot/player")
+world_streamer_path = NodePath("../../WorldStreamer")
+obstacles_root_path = NodePath("..")
+min_spawn_ahead = 40.0
+obstacle_scenes = Array[PackedScene]([ExtResource("14_uiuwx"), ExtResource("15_da77o"), ExtResource("16_gbfx3")])
+
+[node name="WorldItem" type="Node3D" parent="." unique_id=459695255]
+
+[node name="ItemSpawner" type="Node3D" parent="WorldItem" unique_id=157537047]
+script = ExtResource("17_uifu2")
+items = Array[PackedScene]([ExtResource("18_aillv"), ExtResource("19_vi518")])
+player_path = NodePath("../../BoatPivot/player")
+spawn_interval = 5.0
+min_spawn_ahead = 80.0
+
+[node name="BoatPivot" type="Node3D" parent="." unique_id=464583270]
+unique_name_in_owner = true
+
+[node name="player" parent="BoatPivot" unique_id=913642917 instance=ExtResource("20_1cqhm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_layer = 7
+collision_mask = 7
+wall_min_slide_angle = 0.34906584
+script = ExtResource("21_5ykk7")
+base_speed = 5.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=406804259]
+environment = SubResource("Environment_1duqk")

@@ -7,7 +7,7 @@ const LEVEL_SCENES := [
 	"res://scenes/levels/Level_03_Snow.tscn"
 ]
 
-const LEVEL_GOALS := [100.0, 200.0, 400.0]
+const LEVEL_GOALS := [700.0, 1000.0, 3000.0]
 
 var current_level: int = 0
 

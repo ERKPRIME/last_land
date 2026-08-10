@@ -33,7 +33,7 @@ func _on_play_pressed() -> void:
 	visible = false
 	get_tree().paused = false
 	GameStateManager.change_state(GameStateManager.GameState.STORY)
-	get_tree().change_scene_to_file("res://scenes/levels/Level_02_Islands.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/Level_01_Water.tscn")
 func _on_quit_pressed() -> void:
 	_disable_buttons()
 	get_tree().quit()

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cd12eum13ux3d"]
+
+[ext_resource type="Script" uid="uid://dkgx5vrfnrs20" path="res://scripts/items/SnowChunkController.gd" id="1_6tkvt"]
+[ext_resource type="PackedScene" uid="uid://dboft5co1hj25" path="res://scenes/OceanChunk.tscn" id="1_nsnb5"]
+
+[node name="SnowChunk" type="Node3D" unique_id=887569455]
+script = ExtResource("1_6tkvt")
+
+[node name="SnowChunk" parent="." unique_id=722872768 instance=ExtResource("1_nsnb5")]

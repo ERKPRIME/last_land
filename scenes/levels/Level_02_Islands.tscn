@@ -56,7 +56,8 @@ offset = Vector3(0, 10, -30)
 preset = 2
 environment_path = NodePath("../WorldEnvironment")
 sun_path = NodePath("../sun")
-fog_density_heavy = 0.0119
+fog_density_mid = 0.0081
+fog_density_heavy = 0.0176
 
 [node name="HUD" parent="." unique_id=715042081 instance=ExtResource("8_ltwyk")]
 
@@ -103,7 +104,8 @@ obstacle_scenes = Array[PackedScene]([ExtResource("15_aeh0n"), ExtResource("16_a
 script = ExtResource("22_5xmdk")
 items = Array[PackedScene]([ExtResource("24_ujg4f"), ExtResource("23_3uovh")])
 player_path = NodePath("../../BoatPivot/player")
-min_spawn_ahead = 40.0
+spawn_interval = 5.0
+min_spawn_ahead = 80.0
 
 [node name="BoatPivot" type="Node3D" parent="." unique_id=1039044777]
 unique_name_in_owner = true
