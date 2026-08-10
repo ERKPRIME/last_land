@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0gc0dde2f7uk"
+path="res://.godot/imported/Nivel de islas.mp3-4a25a9824d4b0ebbe9dc9a91f3320f6b.mp3str"
+
+[deps]
+
+source_file="res://audio/Nivel de islas.mp3"
+dest_files=["res://.godot/imported/Nivel de islas.mp3-4a25a9824d4b0ebbe9dc9a91f3320f6b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

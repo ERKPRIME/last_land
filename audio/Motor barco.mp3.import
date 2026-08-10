@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://jfja0pawom86"
+path="res://.godot/imported/Motor barco.mp3-69bd20dd96efe5e2045c81c9989639a3.mp3str"
+
+[deps]
+
+source_file="res://audio/Motor barco.mp3"
+dest_files=["res://.godot/imported/Motor barco.mp3-69bd20dd96efe5e2045c81c9989639a3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

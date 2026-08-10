@@ -9,6 +9,7 @@ var sfx_vol: float = 1.0
 var fullscreen: bool = false
 var colorblind_mode: bool = false
 var rumble_enabled: bool = true
+var tutorial_enabled: bool = true
 	
 func _ready():
 	load_settings()
@@ -44,6 +45,7 @@ func save_settings():
 
 	file.set_value("game", "colorblind_mode", colorblind_mode)
 	file.set_value("game", "rumble_enabled", rumble_enabled)
+	file.set_value("game", "tutorial_enabled", tutorial_enabled)
 
 	file.save(SAVE_PATH)
 
@@ -61,3 +63,4 @@ func load_settings():
 
 	colorblind_mode = file.get_value("game", "colorblind_mode", false)
 	rumble_enabled = file.get_value("game", "rumble_enabled", true)
+	tutorial_enabled = file.get_value("game", "tutorial_enabled", true)

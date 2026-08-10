@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3fp342rv4w30"]
 
-[ext_resource type="Script" uid="uid://b10lyjs04oiqo" path="res://scripts/core/Hud.gd" id="1_ahhtf"]
+[ext_resource type="Script" path="res://scripts/core/hud.gd" id="1_ahhtf"]
 [ext_resource type="Texture2D" uid="uid://5xno6xnmf8kq" path="res://assets/BtnPause.png" id="2_oo0fn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oo0fn"]
@@ -28,6 +28,17 @@ shadow_color = Color(0, 0, 0, 0.2509804)
 shadow_offset = Vector2(2, 5)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oo0fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_level"]
+font_size = 26
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_intro"]
+font_size = 48
+font_color = Color(1, 0.92, 0.65, 1)
+outline_size = 8
+outline_color = Color(0.08, 0.12, 0.18, 0.9)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=715042081]
 script = ExtResource("1_ahhtf")
@@ -85,14 +96,30 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -52.5
-offset_top = -11.5
-offset_right = 52.5
-offset_bottom = 11.5
+offset_left = 325.0
+offset_top = -60.0
+offset_right = 565.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 text = "Shield: OFF"
+label_settings = SubResource("LabelSettings_6fi6k")
+
+[node name="TurboLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 325.0
+offset_top = -10.0
+offset_right = 565.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Turbo: 0.0 s"
 label_settings = SubResource("LabelSettings_6fi6k")
 
 [node name="PauseButton" type="Button" parent="." unique_id=1121736025]
@@ -109,3 +136,101 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_oo0fn")
 icon = ExtResource("2_oo0fn")
 icon_alignment = 1
 expand_icon = true
+
+[node name="LevelLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 58.0
+text = "Nivel 1/3"
+label_settings = SubResource("LabelSettings_level")
+
+[node name="GoalLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 20.0
+offset_right = -28.0
+offset_bottom = 58.0
+grow_horizontal = 0
+text = "Objetivo: 100 m"
+label_settings = SubResource("LabelSettings_level")
+horizontal_alignment = 2
+
+[node name="SpeedLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 62.0
+offset_right = 230.0
+offset_bottom = 100.0
+text = "0 km/h"
+label_settings = SubResource("LabelSettings_level")
+
+[node name="RemainingLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -88.0
+offset_right = 120.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Faltan 100 m"
+label_settings = SubResource("LabelSettings_level")
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -55.0
+offset_right = 240.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 100.0
+show_percentage = false
+
+[node name="IntroLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -130.0
+offset_right = 400.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "NIVEL 1\nAguas abiertas\nObjetivo: 100 m"
+label_settings = SubResource("LabelSettings_intro")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -135.0
+offset_right = -180.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "A / D: girar     ESPACIO: usar objeto     ESC: pausa"
+label_settings = SubResource("LabelSettings_level")
+horizontal_alignment = 1
