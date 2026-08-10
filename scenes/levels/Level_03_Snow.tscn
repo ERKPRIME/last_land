@@ -1,3 +1,181 @@
-[gd_scene format=3 uid="uid://ceofubwndkio6"]
+[gd_scene load_steps=20 format=3 uid="uid://ceofubwndkio6"]
 
-[node name="Level03Snow" type="Node3D" unique_id=361750618]
+[ext_resource type="Script" path="res://scripts/core/Level03Controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/sun.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/WorldStreamer.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/world/WorldStreamer.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/SnowOceanChunk.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/world/ObjectPool.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/CamaraFollow.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/SkyController.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/menus/PauseMenu.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/menus/GameOverMenu.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/Boat.tscn" id="12"]
+[ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="13"]
+[ext_resource type="PackedScene" path="res://assets/[AR] Ocean Assets - Starter Pack/3. Models/gltf/submarine.glb" id="14"]
+
+[sub_resource type="Environment" id="SnowEnvironment"]
+background_mode = 1
+background_color = Color(0.12, 0.2, 0.3, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.72, 0.9, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.7, 0.82, 0.92, 1)
+fog_density = 0.008
+fog_height = 5.0
+fog_height_density = 0.08
+tonemap_mode = 3
+
+[sub_resource type="ParticleProcessMaterial" id="SnowProcess"]
+emission_shape = 3
+emission_box_extents = Vector3(55, 2, 42)
+direction = Vector3(0.15, -1, 0.1)
+spread = 12.0
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+gravity = Vector3(0.35, -2.5, 0.2)
+scale_min = 0.08
+scale_max = 0.22
+color = Color(0.92, 0.98, 1, 0.9)
+
+[sub_resource type="SphereMesh" id="SnowFlake"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="RockMaterial"]
+albedo_color = Color(0.18, 0.24, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="SphereMesh" id="CaveRock"]
+material = SubResource("RockMaterial")
+radius = 12.0
+height = 24.0
+
+[node name="Level03Snow" type="Node3D"]
+script = ExtResource("1")
+CaveRevealDistance = 310.0
+FreezeDuration = 3.0
+
+[node name="Sun" parent="." instance=ExtResource("2")]
+rotation_degrees = Vector3(-48, -25, 0)
+light_color = Color(0.68, 0.82, 1, 1)
+light_energy = 2.4
+
+[node name="WorldStreamer" parent="." instance=ExtResource("3")]
+script = ExtResource("4")
+chunk_scene = ExtResource("5")
+chunks_ahead = 5
+player_path = NodePath("../BoatPivot/player")
+
+[node name="OceanPool" type="Node3D" parent="."]
+script = ExtResource("6")
+scene = ExtResource("5")
+initial_size = 24
+
+[node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("7")
+target = NodePath("../BoatPivot/player")
+offset = Vector3(0, 10, -30)
+
+[node name="SkyController" parent="." instance=ExtResource("8")]
+preset = 2
+environment_path = NodePath("../WorldEnvironment")
+sun_path = NodePath("../Sun")
+fog_density_heavy = 0.018
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("SnowEnvironment")
+
+[node name="SnowParticles" type="GPUParticles3D" parent="."]
+position = Vector3(0, 24, 25)
+amount = 1800
+lifetime = 6.0
+visibility_aabb = AABB(-70, -35, -55, 140, 70, 110)
+process_material = SubResource("SnowProcess")
+draw_pass_1 = SubResource("SnowFlake")
+
+[node name="BoatPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="player" parent="BoatPivot" instance=ExtResource("12")]
+position = Vector3(0, 2, 0)
+script = ExtResource("13")
+base_speed = 5.0
+
+[node name="SnowSubmarine" parent="BoatPivot/player/VisualRoot" instance=ExtResource("14")]
+position = Vector3(0, -0.2, 0.5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="FinalCave" type="Node3D" parent="."]
+
+[node name="LeftMountain" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(-18, 6, 0)
+scale = Vector3(1.5, 1.3, 2.4)
+mesh = SubResource("CaveRock")
+
+[node name="RightMountain" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(18, 6, 0)
+scale = Vector3(1.5, 1.3, 2.4)
+mesh = SubResource("CaveRock")
+
+[node name="CaveRoof" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(0, 17, 2)
+scale = Vector3(2.5, 0.7, 2.2)
+mesh = SubResource("CaveRock")
+
+[node name="CaveBack" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(0, 5, 32)
+scale = Vector3(2.2, 1.2, 0.6)
+mesh = SubResource("CaveRock")
+
+[node name="HUD" parent="." instance=ExtResource("9")]
+
+[node name="UIRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" parent="UIRoot" instance=ExtResource("10")]
+layout_mode = 1
+
+[node name="GameOver" parent="UIRoot" instance=ExtResource("11")]
+layout_mode = 1
+
+[node name="EndingUI" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="FreezeOverlay" type="ColorRect" parent="EndingUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.55, 0.82, 1, 0.9)
+
+[node name="EndingText" type="Label" parent="EndingUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -55.0
+offset_right = 360.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93, 0.98, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.12, 0.2, 0.9)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 38
+text = "La cueva fue su último refugio...\nEl frío los alcanzó a todos."
+horizontal_alignment = 1
+vertical_alignment = 1
