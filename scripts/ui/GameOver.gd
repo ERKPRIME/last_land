@@ -19,10 +19,7 @@ func _ready() -> void:
 	_style_button_line_hover(btn_retry)
 
 func show_game_over() -> void:
-	var current_scene := get_tree().current_scene
-	if current_scene == null:
-		return
-	var hud := current_scene.find_child("HUD", true, false)
+	var hud := get_tree().current_scene.find_child("HUD", true, false)
 	if hud:
 		hud.visible = false
 

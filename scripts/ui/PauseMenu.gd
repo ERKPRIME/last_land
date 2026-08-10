@@ -12,8 +12,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	visible = false
 	_connect_signals()
-	if not EventBus.game_resumed.is_connected(_on_game_resumed):
-		EventBus.game_resumed.connect(_on_game_resumed)
 
 func _connect_signals() -> void:
 	if play_button and not play_button.pressed.is_connected(_on_play_button_pressed):
@@ -42,10 +40,6 @@ func hide_pause() -> void:
 
 	visible = false
 	GameStateManager.change_state(_resume_state)
-
-func _on_game_resumed() -> void:
-	if GameStateManager.current_state != GameStateManager.GameState.PAUSED:
-		visible = false
 
 func _on_play_button_pressed() -> void:
 	hide_pause()

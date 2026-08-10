@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dboft5co1hj25"]
 
-[ext_resource type="Script" path="res://scripts/items/ocean.gd" id="1_5kpsj"]
-[ext_resource type="Shader" path="res://shaders/ocean_chunk.gdshader" id="1_iebgh"]
+[ext_resource type="Script" uid="uid://ddv0sxwf3lka8" path="res://scripts/items/Ocean.gd" id="1_5kpsj"]
+[ext_resource type="Shader" uid="uid://c16u6tgmq47lj" path="res://shaders/ocean_chunk.gdshader" id="1_iebgh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x21ja"]
 render_priority = 0

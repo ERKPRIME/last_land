@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cl44qpr7xm4xw"]
 
-[ext_resource type="Script" path="res://scripts/player/Hurtbox3d.gd" id="1_k3u56"]
+[ext_resource type="Script" uid="uid://b45a346jjfgje" path="res://scripts/player/Hurtbox3d.gd" id="1_k3u56"]
 [ext_resource type="PackedScene" uid="uid://dj26l6qyc0ybs" path="res://assets/kenney_pirate-kit/Models/FBX format/rocks-a.fbx" id="2_2astf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3csh2"]

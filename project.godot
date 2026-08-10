@@ -25,11 +25,10 @@ EventBus="*res://autoload/EventBus.gd"
 GameStateManager="*res://autoload/GameStateManager.gd"
 SaveManager="*res://autoload/SaveManager.gd"
 Settings="*res://autoload/Settings.gd"
-PerformanceManager="*res://scripts/core/PerformanceManager.gd"
-ScoreManager="*res://scripts/core/ScoreManager.gd"
-SceneManager="*res://autoload/SceneManager.gd"
-LevelFlowManager="*res://autoload/LevelFlow.gd"
-AudioManager="*res://autoload/AudioManager.gd"
+PerformanceManager="*uid://cs8xuy31q05te"
+ScoreManager="*uid://ca56567rp8y8"
+SceneManager="*uid://8ojgjukld41x"
+LevelFlowManager="*uid://dtv0svboy7gki"
 
 [display]
 

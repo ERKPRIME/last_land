@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bl0rti2p3qwct"]
 
-[ext_resource type="Script" path="res://scripts/player/Hurtbox3d.gd" id="1_hejhb"]
+[ext_resource type="Script" uid="uid://b45a346jjfgje" path="res://scripts/player/Hurtbox3d.gd" id="1_hejhb"]
 [ext_resource type="PackedScene" uid="uid://bio6moeedeg6p" path="res://assets/kenney_pirate-kit/Models/FBX format/patch-sand-foliage.fbx" id="2_72p04"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ti8j5"]

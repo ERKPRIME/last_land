@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cc604aw1elu1"]
 
-[ext_resource type="Script" path="res://scripts/world/ParallaxLayer.gd" id="1_m10ct"]
+[ext_resource type="Script" uid="uid://bx18cdhwc4ipu" path="res://scripts/world/ParallaxLayer.gd" id="1_m10ct"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m10ct"]
 albedo_color = Color(0.7285387, 0.7285387, 0.7081511, 1)
