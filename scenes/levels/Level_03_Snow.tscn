@@ -1,113 +1,186 @@
-[gd_scene load_steps=20 format=3 uid="uid://ceofubwndkio6"]
+[gd_scene load_steps=31 format=3 uid="uid://ceofubwndkio6"]
 
-[ext_resource type="Script" path="res://scripts/core/Level03Controller.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/world/sun.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/WorldStreamer.tscn" id="3"]
-[ext_resource type="Script" path="res://scripts/world/WorldStreamer.gd" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/SnowOceanChunk.tscn" id="5"]
-[ext_resource type="Script" path="res://scripts/world/ObjectPool.gd" id="6"]
-[ext_resource type="Script" path="res://scripts/CamaraFollow.gd" id="7"]
-[ext_resource type="PackedScene" path="res://scenes/SkyController.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/menus/PauseMenu.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/menus/GameOverMenu.tscn" id="11"]
-[ext_resource type="PackedScene" path="res://scenes/Boat.tscn" id="12"]
-[ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="13"]
-[ext_resource type="PackedScene" path="res://assets/[AR] Ocean Assets - Starter Pack/3. Models/gltf/submarine.glb" id="14"]
+[ext_resource type="PackedScene" uid="uid://bvgha1lanswh4" path="res://scenes/world/sun.tscn" id="1_sun"]
+[ext_resource type="PackedScene" uid="uid://nia4md8n4i8w" path="res://scenes/WorldStreamer.tscn" id="2_stream"]
+[ext_resource type="Script" path="res://scripts/world/WorldStreamer.gd" id="3_stream_script"]
+[ext_resource type="PackedScene" path="res://scenes/SnowGroundChunk.tscn" id="4_ocean"]
+[ext_resource type="Script" path="res://scripts/world/ObjectPool.gd" id="5_pool"]
+[ext_resource type="Script" path="res://scripts/CamaraFollow.gd" id="6_camera"]
+[ext_resource type="PackedScene" uid="uid://b268cmsgdc3k3" path="res://scenes/SkyController.tscn" id="7_sky"]
+[ext_resource type="PackedScene" uid="uid://3fp342rv4w30" path="res://scenes/hud.tscn" id="8_hud"]
+[ext_resource type="PackedScene" uid="uid://b4phya7nwfpsn" path="res://scenes/menus/PauseMenu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" uid="uid://dn1431s5c737k" path="res://scenes/menus/VictoryMenu.tscn" id="10_victory"]
+[ext_resource type="Script" path="res://scripts/ui/VictoryMenu.gd" id="11_victory_script"]
+[ext_resource type="PackedScene" uid="uid://oq2wavge43ub" path="res://scenes/menus/GameOverMenu.tscn" id="12_gameover"]
+[ext_resource type="Script" path="res://scripts/components/ObstacleSpawner.gd" id="13_obstacles"]
+[ext_resource type="PackedScene" uid="uid://crxdm30fv1wid" path="res://scenes/OvstacleLvl2/Obs_rock_sanda.tscn" id="14_rock_a"]
+[ext_resource type="PackedScene" uid="uid://b4dixkt6yq0eh" path="res://scenes/OvstacleLvl2/Obs_rock_sandb.tscn" id="15_rock_b"]
+[ext_resource type="PackedScene" uid="uid://bl0rti2p3qwct" path="res://scenes/OvstacleLvl2/path-sand-foliage.tscn" id="16_foliage"]
+[ext_resource type="Script" path="res://scripts/items/itemSpawner.gd" id="17_items"]
+[ext_resource type="PackedScene" uid="uid://4soe46wnwfld" path="res://scenes/items/turboitem.tscn" id="18_turbo"]
+[ext_resource type="PackedScene" uid="uid://cj4jscn73sln5" path="res://scenes/items/shielditem.tscn" id="19_shield"]
+[ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/boat.tscn" id="20_boat"]
+[ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="21_boat_script"]
+[ext_resource type="Script" path="res://scripts/core/Level03Controller.gd" id="22_level"]
 
-[sub_resource type="Environment" id="SnowEnvironment"]
-background_mode = 1
-background_color = Color(0.12, 0.2, 0.3, 1)
-ambient_light_source = 3
-ambient_light_color = Color(0.55, 0.72, 0.9, 1)
-ambient_light_energy = 0.72
-fog_enabled = true
-fog_light_color = Color(0.7, 0.82, 0.92, 1)
-fog_density = 0.008
-fog_height = 5.0
-fog_height_density = 0.08
+[sub_resource type="Environment" id="EnvironmentSnow"]
+ambient_light_color = Color(0.82, 0.9, 1, 1)
 tonemap_mode = 3
+glow_enabled = true
+glow_bloom = 0.41
 
-[sub_resource type="ParticleProcessMaterial" id="SnowProcess"]
-emission_shape = 3
-emission_box_extents = Vector3(55, 2, 42)
-direction = Vector3(0.15, -1, 0.1)
-spread = 12.0
-initial_velocity_min = 5.0
-initial_velocity_max = 9.0
-gravity = Vector3(0.35, -2.5, 0.2)
-scale_min = 0.08
-scale_max = 0.22
-color = Color(0.92, 0.98, 1, 0.9)
-
-[sub_resource type="SphereMesh" id="SnowFlake"]
-radius = 0.08
-height = 0.16
-
-[sub_resource type="StandardMaterial3D" id="RockMaterial"]
-albedo_color = Color(0.18, 0.24, 0.3, 1)
+[sub_resource type="StandardMaterial3D" id="CaveMaterial"]
+albedo_color = Color(0.32, 0.4, 0.48, 1)
 roughness = 0.95
 
 [sub_resource type="SphereMesh" id="CaveRock"]
-material = SubResource("RockMaterial")
+material = SubResource("CaveMaterial")
 radius = 12.0
 height = 24.0
 
+[sub_resource type="StandardMaterial3D" id="IceMaterial"]
+transparency = 1
+albedo_color = Color(0.55, 0.82, 0.95, 0.88)
+metallic = 0.18
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="IcicleMesh"]
+material = SubResource("IceMaterial")
+top_radius = 1.1
+bottom_radius = 0.15
+height = 7.0
+radial_segments = 7
+
+[sub_resource type="BoxMesh" id="FrozenGround"]
+material = SubResource("IceMaterial")
+size = Vector3(24, 0.5, 42)
+
+[sub_resource type="StandardMaterial3D" id="SnowMaterial"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.94, 0.98, 1, 1)
+
+[sub_resource type="SphereMesh" id="SnowFlake"]
+material = SubResource("SnowMaterial")
+radius = 0.16
+height = 0.32
+radial_segments = 4
+rings = 2
+
 [node name="Level03Snow" type="Node3D"]
-script = ExtResource("1")
-CaveRevealDistance = 310.0
+script = ExtResource("22_level")
 FreezeDuration = 3.0
 
-[node name="Sun" parent="." instance=ExtResource("2")]
-rotation_degrees = Vector3(-48, -25, 0)
-light_color = Color(0.68, 0.82, 1, 1)
-light_energy = 2.4
+[node name="sun" parent="." instance=ExtResource("1_sun")]
+light_energy = 4.773
+light_indirect_energy = 6.398
+light_volumetric_fog_energy = 9.574
 
-[node name="WorldStreamer" parent="." instance=ExtResource("3")]
-script = ExtResource("4")
-chunk_scene = ExtResource("5")
+[node name="WorldStreamer" parent="." instance=ExtResource("2_stream")]
+script = ExtResource("3_stream_script")
+chunk_scene = ExtResource("4_ocean")
 chunks_ahead = 5
 player_path = NodePath("../BoatPivot/player")
 
 [node name="OceanPool" type="Node3D" parent="."]
-script = ExtResource("6")
-scene = ExtResource("5")
-initial_size = 24
+script = ExtResource("5_pool")
+scene = ExtResource("4_ocean")
 
-[node name="Camera" type="Camera3D" parent="."]
-script = ExtResource("7")
+[node name="Camara" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("6_camera")
 target = NodePath("../BoatPivot/player")
 offset = Vector3(0, 10, -30)
 
-[node name="SkyController" parent="." instance=ExtResource("8")]
+[node name="SkyController" parent="." instance=ExtResource("7_sky")]
 preset = 2
 environment_path = NodePath("../WorldEnvironment")
-sun_path = NodePath("../Sun")
-fog_density_heavy = 0.018
+sun_path = NodePath("../sun")
+fog_density_heavy = 0.017
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("SnowEnvironment")
+[node name="SnowStorm" type="CPUParticles3D" parent="."]
+position = Vector3(0, 14, 18)
+amount = 700
+lifetime = 5.5
+randomness = 0.7
+visibility_aabb = AABB(-48, -25, -38, 96, 50, 76)
+local_coords = false
+emission_shape = 3
+emission_box_extents = Vector3(38, 3, 30)
+direction = Vector3(0.3, -1, 0.12)
+spread = 28.0
+gravity = Vector3(3.8, -5.0, 1.3)
+initial_velocity_min = 7.0
+initial_velocity_max = 13.0
+scale_amount_min = 0.65
+scale_amount_max = 1.5
+mesh = SubResource("SnowFlake")
 
-[node name="SnowParticles" type="GPUParticles3D" parent="."]
-position = Vector3(0, 24, 25)
-amount = 1800
-lifetime = 6.0
-visibility_aabb = AABB(-70, -35, -55, 140, 70, 110)
-process_material = SubResource("SnowProcess")
-draw_pass_1 = SubResource("SnowFlake")
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="UIRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PauseMenu" parent="UIRoot" instance=ExtResource("9_pause")]
+layout_mode = 1
+
+[node name="VictoryMenu" parent="UIRoot" instance=ExtResource("10_victory")]
+layout_mode = 1
+script = ExtResource("11_victory_script")
+
+[node name="GameOver" parent="UIRoot" instance=ExtResource("12_gameover")]
+layout_mode = 1
+
+[node name="WorldObs" type="Node3D" parent="."]
+
+[node name="ObstacleSpawner" type="Node3D" parent="WorldObs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("13_obstacles")
+player_path = NodePath("../../BoatPivot/player")
+world_streamer_path = NodePath("../../WorldStreamer")
+obstacles_root_path = NodePath("..")
+min_spawn_ahead = 40.0
+min_spacing = 19.0
+max_spacing = 26.0
+density = 0.97
+difficulty = 0.6
+obstacle_scenes = Array[PackedScene]([ExtResource("14_rock_a"), ExtResource("15_rock_b"), ExtResource("16_foliage")])
+
+[node name="WorldItem" type="Node3D" parent="."]
+
+[node name="ItemSpawner" type="Node3D" parent="WorldItem"]
+script = ExtResource("17_items")
+items = Array[PackedScene]([ExtResource("19_shield"), ExtResource("18_turbo")])
+player_path = NodePath("../../BoatPivot/player")
+min_spawn_ahead = 40.0
 
 [node name="BoatPivot" type="Node3D" parent="."]
 unique_name_in_owner = true
 
-[node name="player" parent="BoatPivot" instance=ExtResource("12")]
-position = Vector3(0, 2, 0)
-script = ExtResource("13")
+[node name="player" parent="BoatPivot" instance=ExtResource("20_boat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+collision_layer = 7
+collision_mask = 7
+wall_min_slide_angle = 0.34906584
+script = ExtResource("21_boat_script")
 base_speed = 5.0
+acceleration = 0.65
+fixed_start_y = 1.4
 
-[node name="SnowSubmarine" parent="BoatPivot/player/VisualRoot" instance=ExtResource("14")]
-position = Vector3(0, -0.2, 0.5)
-rotation_degrees = Vector3(0, 180, 0)
-scale = Vector3(1.7, 1.7, 1.7)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("EnvironmentSnow")
 
 [node name="FinalCave" type="Node3D" parent="."]
 
@@ -131,21 +204,23 @@ position = Vector3(0, 5, 32)
 scale = Vector3(2.2, 1.2, 0.6)
 mesh = SubResource("CaveRock")
 
-[node name="HUD" parent="." instance=ExtResource("9")]
+[node name="FrozenTunnel" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(0, 0.15, 13)
+mesh = SubResource("FrozenGround")
 
-[node name="UIRoot" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="LeftIcicle" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(-7, 10.5, 3)
+mesh = SubResource("IcicleMesh")
 
-[node name="PauseMenu" parent="UIRoot" instance=ExtResource("10")]
-layout_mode = 1
+[node name="CenterIcicle" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(1.5, 12.5, 5)
+scale = Vector3(0.75, 1.35, 0.75)
+mesh = SubResource("IcicleMesh")
 
-[node name="GameOver" parent="UIRoot" instance=ExtResource("11")]
-layout_mode = 1
+[node name="RightIcicle" type="MeshInstance3D" parent="FinalCave"]
+position = Vector3(7.5, 11, 2)
+scale = Vector3(0.85, 0.85, 0.85)
+mesh = SubResource("IcicleMesh")
 
 [node name="EndingUI" type="CanvasLayer" parent="."]
 layer = 8
@@ -176,6 +251,6 @@ theme_override_colors/font_shadow_color = Color(0.05, 0.12, 0.2, 0.9)
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 4
 theme_override_font_sizes/font_size = 38
-text = "La cueva fue su último refugio...\nEl frío los alcanzó a todos."
+text = "La cueva fue su ultimo refugio...\nEl frio los alcanzo a todos."
 horizontal_alignment = 1
 vertical_alignment = 1
