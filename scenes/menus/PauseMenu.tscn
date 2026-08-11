@@ -7,10 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://nh3sobmxin71" path="res://assets/BtnRetry.png" id="4_di1ay"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_muldy"]
-font_size = 60
-shadow_size = 15
-shadow_color = Color(0, 0, 0, 0.2509804)
-shadow_offset = Vector2(2, 5)
+font_size = 42
+font_color = Color(1, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0.08, 0.035, 0.01, 0.95)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(2, 3)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kkpll"]
 
@@ -53,7 +56,7 @@ grow_vertical = 2
 
 [node name="Overlay" type="TextureRect" parent="Panel/MarginContainer" unique_id=420488243]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(800, 400)
+custom_minimum_size = Vector2(800, 460)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -63,34 +66,34 @@ texture = ExtResource("2_5w6ei")
 [node name="Title" type="Label" parent="Panel/MarginContainer/Overlay" unique_id=1788289269]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 98.0
+offset_top = 105.0
 offset_right = 800.0
-offset_bottom = 181.0
+offset_bottom = 165.0
 text = "PAUSA"
 label_settings = SubResource("LabelSettings_muldy")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/Overlay/Title" unique_id=1696135039]
-custom_minimum_size = Vector2(120, 100)
+custom_minimum_size = Vector2(120, 72)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -398.0
-offset_top = 58.5
-offset_right = 402.0
-offset_bottom = 178.5
+offset_left = -160.0
+offset_top = 62.0
+offset_right = 160.0
+offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 45
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="Panel/MarginContainer/Overlay/Title/HBoxContainer" unique_id=390673688]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kkpll")
@@ -102,10 +105,11 @@ text = "
 "
 icon = ExtResource("2_komsw")
 expand_icon = true
+icon_max_width = 58
 
 [node name="RetryButton" type="Button" parent="Panel/MarginContainer/Overlay/Title/HBoxContainer" unique_id=618036378]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kkpll")
@@ -115,10 +119,11 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_ej3l0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_5aqq5")
 icon = ExtResource("4_di1ay")
 expand_icon = true
+icon_max_width = 58
 
 [node name="MenuButton" type="Button" parent="Panel/MarginContainer/Overlay/Title/HBoxContainer" unique_id=1424564722]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kkpll")
@@ -128,3 +133,4 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_ej3l0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_5aqq5")
 icon = ExtResource("3_5w6ei")
 expand_icon = true
+icon_max_width = 58

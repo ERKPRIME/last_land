@@ -4,6 +4,8 @@ const MAIN_MENU_SCENE := "res://scenes/menus/MainMenu.tscn"
 
 @onready var lbl_score: Label = %LblScore
 @onready var lbl_distance: Label = %LblDistance
+@onready var lbl_ending: Label = %LblEnding
+@onready var lbl_title: Label = %LblTitle
 @onready var btn_retry: Button = %RetryButton
 @onready var btn_main_menu: Button = %MenuButton
 
@@ -18,7 +20,7 @@ func _ready() -> void:
 	_style_button_line_hover(btn_main_menu)
 	_style_button_line_hover(btn_retry)
 
-func show_game_over() -> void:
+func show_game_over(ending_message: String = "") -> void:
 	var current_scene := get_tree().current_scene
 	if current_scene == null:
 		return
@@ -27,12 +29,15 @@ func show_game_over() -> void:
 		hud.visible = false
 
 	_refresh_stats()
+	lbl_title.text = "FIN DEL VIAJE" if not ending_message.is_empty() else "FIN DE LA PARTIDA"
+	lbl_ending.text = ending_message
+	lbl_ending.visible = not ending_message.is_empty()
 	visible = true
 	get_tree().paused = true
 
 func _refresh_stats() -> void:
-	lbl_score.text = "Score: %d" % ScoreManager.score
-	lbl_distance.text = "Distance: %d m" % int(ScoreManager.distance)
+	lbl_score.text = "Puntos: %d" % ScoreManager.score
+	lbl_distance.text = "Distancia: %d m" % int(ScoreManager.distance)
 
 func _on_retry_pressed() -> void:
 	get_tree().paused = false

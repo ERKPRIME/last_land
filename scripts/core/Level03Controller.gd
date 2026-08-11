@@ -18,6 +18,12 @@ var StormStage: int = -1
 func _ready() -> void:
 	super._ready()
 	Cave.visible = false
+	var OriginalBoat := Player.find_child("ship-medium2", true, false) as Node3D
+	if OriginalBoat:
+		OriginalBoat.visible = false
+	var SnowSled := Player.find_child("SnowSubmarine", true, false) as Node3D
+	if SnowSled:
+		SnowSled.visible = true
 	FreezeOverlay.modulate.a = 0.0
 	EndingText.modulate.a = 0.0
 
@@ -38,8 +44,8 @@ func _process(_delta: float) -> void:
 
 func _reveal_cave() -> void:
 	CaveRevealed = true
-	# A esta distancia el jugador cruza la entrada justo al cumplir la meta.
-	Cave.global_position = Vector3(0.0, 0.0, Player.global_position.z + 75.0)
+	# Aparece con mucha anticipacion y queda dentro al alcanzar la meta.
+	Cave.global_position = Vector3(0.0, 0.0, Player.global_position.z + 155.0)
 	Cave.visible = true
 
 func _update_winter_storm(Distance: float) -> void:
@@ -78,6 +84,8 @@ func _start_freezing_ending() -> void:
 	await TweenSequence.finished
 
 	GameStateManager.change_state(GameStateManager.GameState.GAME_OVER)
+	FreezeOverlay.visible = false
+	EndingText.visible = false
 	var GameOverMenu := find_child("GameOver", true, false)
 	if GameOverMenu and GameOverMenu.has_method("show_game_over"):
-		GameOverMenu.show_game_over()
+		GameOverMenu.show_game_over("La cueva fue su último refugio…\nEl frío los alcanzó a todos.")

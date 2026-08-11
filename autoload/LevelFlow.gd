@@ -11,7 +11,7 @@ const LEVEL_GOALS := [100.0, 200.0, 300.0]
 const LEVEL_NAMES := ["Aguas abiertas", "Islas perdidas", "Tormenta final"]
 # Solo el nivel final tiene un evento previo a la meta.
 # Un valor negativo significa que el nivel no genera una cueva.
-const LEVEL_CAVE_TRIGGER_DISTANCES := [-1.0, -1.0, 220.0]
+const LEVEL_CAVE_TRIGGER_DISTANCES := [-1.0, -1.0, 130.0]
 
 var current_level: int = 0
 

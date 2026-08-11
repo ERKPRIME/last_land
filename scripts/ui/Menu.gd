@@ -28,7 +28,7 @@ func _ready() -> void:
 	fullscreen_toggle.button_pressed = Settings.fullscreen
 	tutorial_toggle.button_pressed = Settings.tutorial_enabled
 	btn_continue.visible = SaveManager.has_continue()
-	record_label.text = "Récord: %d   Mejor distancia: %d m" % [SaveManager.high_score, int(SaveManager.best_distance)]
+	record_label.text = "Récord: %d  ·  Mejor distancia: %d m" % [SaveManager.high_score, int(SaveManager.best_distance)]
 
 	_style_button_line_hover(btn_play)
 	_style_button_line_hover(btn_exit)

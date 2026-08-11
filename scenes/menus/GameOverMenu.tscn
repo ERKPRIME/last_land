@@ -6,10 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://cbkerx5oncf07" path="res://assets/BtnMenu.png" id="4_4noiy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w420q"]
-font_size = 60
-shadow_size = 15
-shadow_color = Color(0, 0, 0, 0.2509804)
-shadow_offset = Vector2(2, 5)
+font_size = 30
+font_color = Color(1, 1, 1, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.035, 0.01, 0.95)
+shadow_size = 3
+shadow_color = Color(1, 0.88, 0.62, 0.35)
+shadow_offset = Vector2(1, 2)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l4tjb"]
 
@@ -63,50 +66,93 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 10.16
 texture = ExtResource("2_qae0b")
 
+[node name="LblTitle" type="Label" parent="Panel/MarginContainer/Overlay"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 80.0
+offset_top = 48.0
+offset_right = 720.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.82, 0.48, 0.4)
+theme_override_colors/font_outline_color = Color(0.08, 0.035, 0.01, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 35
+text = "FIN DE LA PARTIDA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LblDistance" type="Label" parent="Panel/MarginContainer/Overlay" unique_id=702598264]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 98.0
-offset_right = 800.0
-offset_bottom = 181.0
-text = "Distance: 0"
+offset_left = 120.0
+offset_top = 223.0
+offset_right = 680.0
+offset_bottom = 265.0
+text = "Distancia: 0 m"
 label_settings = SubResource("LabelSettings_w420q")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LblEnding" type="Label" parent="Panel/MarginContainer/Overlay"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 105.0
+offset_top = 110.0
+offset_right = 695.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.9, 0.72, 0.45)
+theme_override_constants/line_spacing = 7
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.035, 0.01, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "La cueva fue su último refugio…"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="LblScore" type="Label" parent="Panel/MarginContainer/Overlay" unique_id=207887311]
 unique_name_in_owner = true
 layout_mode = 0
-offset_top = 98.0
-offset_right = 800.0
-offset_bottom = 348.0
-text = "Score: 0"
+offset_left = 120.0
+offset_top = 269.0
+offset_right = 680.0
+offset_bottom = 311.0
+text = "Puntos: 0"
 label_settings = SubResource("LabelSettings_w420q")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/Overlay/LblScore" unique_id=1040451220]
-custom_minimum_size = Vector2(120, 100)
+custom_minimum_size = Vector2(120, 72)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -398.0
-offset_top = 65.0
-offset_right = 402.0
-offset_bottom = 185.0
+offset_left = -112.0
+offset_top = 52.0
+offset_right = 112.0
+offset_bottom = 124.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 48
 alignment = 1
 
 [node name="RetryButton" type="Button" parent="Panel/MarginContainer/Overlay/LblScore/HBoxContainer" unique_id=1050932756]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+tooltip_text = "Reintentar nivel"
+theme_override_colors/icon_normal_color = Color(0.62, 0.4, 0.16, 1)
+theme_override_colors/icon_hover_color = Color(0.85, 0.58, 0.22, 1)
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l4tjb")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_riy1b")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_bx34f")
@@ -114,12 +160,16 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_xcd12")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rkx3p")
 icon = ExtResource("3_vuicl")
 expand_icon = true
+icon_max_width = 58
 
 [node name="MenuButton" type="Button" parent="Panel/MarginContainer/Overlay/LblScore/HBoxContainer" unique_id=1443765976]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 70)
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+tooltip_text = "Volver al menú principal"
+theme_override_colors/icon_normal_color = Color(0.62, 0.4, 0.16, 1)
+theme_override_colors/icon_hover_color = Color(0.85, 0.58, 0.22, 1)
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxEmpty_l4tjb")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_riy1b")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_bx34f")
@@ -127,3 +177,4 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_xcd12")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rkx3p")
 icon = ExtResource("4_4noiy")
 expand_icon = true
+icon_max_width = 58

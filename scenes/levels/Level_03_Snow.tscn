@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://ceofubwndkio6"]
+[gd_scene load_steps=33 format=3 uid="uid://ceofubwndkio6"]
 
 [ext_resource type="PackedScene" uid="uid://bvgha1lanswh4" path="res://scenes/world/sun.tscn" id="1_sun"]
 [ext_resource type="PackedScene" uid="uid://nia4md8n4i8w" path="res://scenes/WorldStreamer.tscn" id="2_stream"]
@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://biahn1llnlh46" path="res://scenes/boat.tscn" id="20_boat"]
 [ext_resource type="Script" path="res://scripts/player/BoatController.gd" id="21_boat_script"]
 [ext_resource type="Script" path="res://scripts/core/Level03Controller.gd" id="22_level"]
+[ext_resource type="PackedScene" path="res://assets/kenney_pirate-kit/Models/GLB format/tower-roof.glb" id="23_cave"]
+[ext_resource type="PackedScene" path="res://assets/[AR] Ocean Assets - Starter Pack/3. Models/gltf/submarine.glb" id="24_sled"]
 
 [sub_resource type="Environment" id="EnvironmentSnow"]
 ambient_light_color = Color(0.82, 0.9, 1, 1)
@@ -179,25 +181,28 @@ base_speed = 5.0
 acceleration = 0.65
 fixed_start_y = 1.4
 
+[node name="SnowSubmarine" parent="BoatPivot/player/VisualRoot" instance=ExtResource("24_sled")]
+position = Vector3(0, -0.7, 0.4)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("EnvironmentSnow")
 
 [node name="FinalCave" type="Node3D" parent="."]
 
-[node name="LeftMountain" type="MeshInstance3D" parent="FinalCave"]
-position = Vector3(-18, 6, 0)
-scale = Vector3(1.5, 1.3, 2.4)
-mesh = SubResource("CaveRock")
+[node name="LeftMountain" parent="FinalCave" instance=ExtResource("23_cave")]
+position = Vector3(-15, 1, 5)
+scale = Vector3(11, 10, 14)
 
-[node name="RightMountain" type="MeshInstance3D" parent="FinalCave"]
-position = Vector3(18, 6, 0)
-scale = Vector3(1.5, 1.3, 2.4)
-mesh = SubResource("CaveRock")
+[node name="RightMountain" parent="FinalCave" instance=ExtResource("23_cave")]
+position = Vector3(15, 1, 5)
+scale = Vector3(11, 10, 14)
 
-[node name="CaveRoof" type="MeshInstance3D" parent="FinalCave"]
-position = Vector3(0, 17, 2)
-scale = Vector3(2.5, 0.7, 2.2)
-mesh = SubResource("CaveRock")
+[node name="CaveRoof" parent="FinalCave" instance=ExtResource("23_cave")]
+position = Vector3(0, 14, 7)
+rotation_degrees = Vector3(0, 0, 180)
+scale = Vector3(12, 7, 15)
 
 [node name="CaveBack" type="MeshInstance3D" parent="FinalCave"]
 position = Vector3(0, 5, 32)
